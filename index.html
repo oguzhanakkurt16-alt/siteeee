@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>YKS Countdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .screen {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* İlk animasyon */
+    #intro {
+      background: #0f0f0f;
+      animation: fadeOut 1s ease forwards;
+      animation-delay: 3s;
+    }
+
+    .loader {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #333;
+      border-top: 6px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Ana ekran */
+    #main {
+      opacity: 0;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 1s ease forwards;
+      animation-delay: 3.5s;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 56px);
+      margin-bottom: 30px;
+      z-index: 2;
+    }
+
+    .booklets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .book {
+      background: #1f1f1f;
+      border: 2px solid #444;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      transform: rotate(var(--r));
+      animation: float 2s ease-in-out infinite;
+    }
+
+    /* Animasyonlar */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(var(--r)); }
+      50% { transform: translateY(-10px) rotate(var(--r)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro -->
+  <div class="screen" id="intro">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Main -->
+  <div class="screen" id="main">
+    <h1>
+      YKS’ye 139 gün kaldı.<br>
+      Git ders çalış.<br>
+      Instagram’da ne yapıyorsun?
+    </h1>
+
+    <div class="booklets">
+      <div class="book" style="--r:-5deg">TYT</div>
+      <div class="book" style="--r:3deg">AYT</div>
+      <div class="book" style="--r:-8deg">Mat</div>
+      <div class="book" style="--r:6deg">Türkçe</div>
+      <div class="book" style="--r:4deg">Fizik</div>
+      <div class="book" style="--r:-6deg">Kimya</div>
+      <div class="book" style="--r:7deg">Biyoloji</div>
+      <div class="book" style="--r:-4deg">Deneme</div>
+    </div>
+  </div>
+
+  <script>
+    // 10 saniye sonra sayfa otomatik kapanabilir istersen
+    setTimeout(() => {
+      console.log("Animasyon bitti.");
+      // window.close(); // tarayıcı izin vermez ama istersen dursun
+    }, 10000);
+  </script>
+
+</body>
+</html>
